@@ -1,0 +1,16 @@
+.plugins .row-actions a.votetap-coffee-link {
+	color: #006955;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.plugins .row-actions a.votetap-coffee-link:is(:hover, :focus) {
+	color: #004537;
+	text-decoration: underline;
+}
+.plugins .row-actions .votetap-coffee-link .dashicons-coffee::before {
+	font-size: 1.15em;
+	width: 1em;
+	height: 1em;
+	vertical-align: -.16em;
+	margin-inline-end: .25em;
+}

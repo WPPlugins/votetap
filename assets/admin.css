@@ -1,0 +1,569 @@
+@font-face{font-family:"VT Figtree";font-weight:100 900;font-display:swap;src:url("fonts/figtree.woff2") format("woff2")}
+#votetap-admin {
+  color-scheme: light;
+  --page: #f5f8f7;
+  --paper: #fff;
+  --line: #dde6e4;
+  --ink: #112f31;
+  --type: #1e3337;
+  --secondary:#597072;
+  --soft:#edf3f2;
+  --up:#007862;
+  --down:#c43c25;
+  --mint:#3afacb;
+  --tangerine:#fe6b57;
+  --petrol:#032f33;
+  --accent:#047562;
+  --focus:#1857df;
+  --outline:#b5c8c6;
+  --dim-border:#d0deda;
+  --shadow:rgba(0,42,38,.11);
+}
+#votetap-admin [data-theme="dark"]{
+  color-scheme: dark;
+  --page: #0d191c;
+  --paper:#142427;
+  --ink:#f3faf8;
+  --type:#e9f3f2;
+  --line:#2d4143;
+  --outline:#627e7d;
+  --dim-border:#435c5d;
+  --secondary:#adc2c0;
+  --soft:#223a3c;
+  --up:#48ebc2;
+  --down:#ff8672;
+  --accent:#4aebc4;
+  --focus:#91c9ff;
+  --shadow:rgba(0,0,0,.24);
+}
+#votetap-admin .vt-widget{
+  color:var(--ink);font:610 1rem/1.15 'VT Outfit',Arial,sans-serif;
+  display:inline-grid;justify-items:center;align-items:center;max-inline-size:100%;
+  font-variant-numeric:tabular-nums;isolation:isolate;
+}
+#votetap-admin .pair,#votetap-admin .keycap{display:flex;align-items:center;justify-content:center}
+#votetap-admin .pair{position:relative;max-width:100%}
+#votetap-admin .vote{
+  --vote:var(--up);--shine:var(--mint);--press:#006752;--soft-ink:#00654f;
+  --wash:#def8ee;--edge:#afead6;--burst:#02b68d;
+  --turn:-9deg;--lift:-2px;--shape:28px;
+  border-radius:15px;min-height:46px;gap:9px;isolation:isolate;flex:none;
+  font:inherit;white-space:nowrap;letter-spacing:-.01em;line-height:1.2;
+}
+#votetap-admin .down{
+  --vote:var(--down);--shine:var(--tangerine);--press:#bd371e;--soft-ink:#aa301c;
+  --wash:#ffebe5;--edge:#ffd4c7;--burst:#ff5739;
+  --turn:9deg;--lift:2px;
+}
+#votetap-admin [data-theme=dark] .up{--wash:#103e36;--edge:#286758;--soft-ink:#68f4cd;--press:#46e5b9}
+#votetap-admin [data-theme=dark] .down{--wash:#482d29;--edge:#7b4036;--soft-ink:#ff9886;--press:#ff8974}
+#votetap-admin .hand{position:relative;display:block;flex:none;width:var(--shape);height:var(--shape);line-height:0}
+#votetap-admin .thumb{width:100%;height:100%;fill:currentColor;overflow:visible;transform-origin:50% 72%}
+#votetap-admin .down .thumb{transform-origin:50% 28%}
+#votetap-admin .outline{stroke:currentColor;fill:transparent;stroke-width:1.95px;stroke-linejoin:round;stroke-linecap:round}
+#votetap-admin [aria-pressed=true] .outline{fill:currentColor}
+#votetap-admin .amount{display:grid;position:relative;overflow:hidden;line-height:1.26}
+#votetap-admin .amount>span{display:block}
+#votetap-admin .amount .prior{position:absolute;inset:0}
+#votetap-admin .rays{width:106%;height:auto;position:absolute;left:20%;bottom:87%;opacity:0;stroke:var(--burst);stroke-width:4.7;stroke-linecap:round;fill:none;overflow:visible}
+#votetap-admin .down .rays{bottom:auto;top:87%;left:-26%}
+#votetap-admin .tick{position:absolute;display:grid;place-items:center;opacity:0;transform:scale(.4);width:17px;height:17px;top:-5px;right:-4px;z-index:2;background:var(--ink);color:var(--paper);box-shadow:0 0 0 2px var(--paper);border-radius:50%;pointer-events:none}
+#votetap-admin .tick .ui{width:11px;height:11px;stroke-width:3.3px}
+#votetap-admin [aria-pressed=true] .tick{opacity:1;transform:scale(1)}
+/* A. Signature */
+#votetap-admin .split .pair{filter:drop-shadow(0 5px 5px var(--shadow))}
+#votetap-admin .split .vote{width:6.65em;height:3.48em;gap:.61em;color:#fff;border-radius:3em;--shape:1.92em}
+#votetap-admin .split .vote{pointer-events:none}
+#votetap-admin .split .petal{position:absolute;top:0;bottom:0;left:0;width:113.9%;z-index:-1;background:var(--petrol);clip-path:url(#vt-left-curve);pointer-events:auto}
+#votetap-admin .split .down .petal{left:auto;right:0;clip-path:url(#vt-right-curve)}
+#votetap-admin [data-theme=dark] .split .petal{background:#245156}
+#votetap-admin .split .pool{position:absolute;inset:0;--origin:26% 50%;background:var(--shine);clip-path:circle(0% at var(--origin))}
+#votetap-admin .split .down .pool{--origin:74% 50%}
+#votetap-admin .split [aria-pressed=true] .pool{clip-path:circle(105% at var(--origin))}
+#votetap-admin .split .amount{font-size:1.31em;font-weight:650;letter-spacing:-.035em}
+#votetap-admin .split .up{padding-right:.12em}
+#votetap-admin .split .down{flex-direction:row-reverse;padding-left:.16em}
+#votetap-admin .split .hand{color:var(--shine)}
+#votetap-admin .split .up .rays,#votetap-admin .keys .up .rays{stroke:#008e70}
+#votetap-admin .split .down .rays,#votetap-admin .keys .down .rays{stroke:#e43e1d}
+#votetap-admin [data-theme=dark] .split .rays,#votetap-admin [data-theme=dark] .keys .rays{stroke:var(--shine)}
+#votetap-admin .split [aria-pressed=true],#votetap-admin .split [aria-pressed=true] .hand{color:#032f33}
+#votetap-admin .split .down[aria-pressed=true],#votetap-admin .split .down[aria-pressed=true] .hand{color:#35130f}
+#votetap-admin .split .tick{right:auto;left:3px;top:-1px;color:#fff;background:#032f33}
+#votetap-admin .split .down .tick{left:auto;right:3px}
+/* B. With labels */
+#votetap-admin .words .pair{gap:.65em}
+#votetap-admin .words .vote{--shape:1.42em;padding:0 1em;gap:.53em;height:3.05em;background:var(--wash);color:var(--soft-ink);border-radius:.92em;box-shadow:inset 0 0 0 1px var(--edge);font-weight:560}
+#votetap-admin .words .word{font-size:.96em}
+#votetap-admin .words .amount{font-size:1em;font-weight:690;letter-spacing:-.02em;margin-left:.19em}
+#votetap-admin .words .amount::before{content:none}
+#votetap-admin .words .vote[aria-pressed=true],#votetap-admin .feedback .vote[aria-pressed=true]{background:var(--press);color:white;box-shadow:none}
+#votetap-admin [data-theme=dark] :is(.words,.feedback) .vote[aria-pressed=true]{color:#032f33}
+/* C. Minimal */
+#votetap-admin .bare .pair{gap:1.25em}
+#votetap-admin .bare .pair:before{position:absolute;content:"";height:20px;width:1px;background:var(--dim-border);left:calc(50% + 4px)}
+#votetap-admin .bare .vote{font-weight:550;font-size:1.15em;gap:.52em;--shape:1.4em;padding:0 .52em;border-radius:.6em}
+#votetap-admin .bare .vote[aria-pressed=true]{color:var(--vote)}
+#votetap-admin .bare .tick,#votetap-admin .ratio .tick{display:none}
+/* D. Vote ratio */
+#votetap-admin .ratio .pair{gap:.82em}
+#votetap-admin .ratio .vote{--shape:1.7em;gap:.55em;font-size:1.14em;font-weight:620;padding:0 .68em;border-radius:1.5em;min-width:5em}
+#votetap-admin .ratio .down{flex-direction:row-reverse}
+#votetap-admin .ratio .hand{color:var(--vote)}
+#votetap-admin .ratio .vote[aria-pressed=true]{background:var(--wash);color:var(--soft-ink);box-shadow:inset 0 0 0 1.6px var(--vote)}
+#votetap-admin .meter{position:relative;display:grid;place-items:center;flex:none;width:4.4em;height:4.4em;margin-inline:.1em}
+#votetap-admin .meter svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-86.4deg);fill:none;stroke-width:5.5}
+#votetap-admin .meter .green{stroke:#00b991}
+#votetap-admin .meter .red{stroke:#ff634b}
+#votetap-admin .share{font-size:1.13em;letter-spacing:-.045em;font-weight:680;line-height:1}
+#votetap-admin .share small{font-size:.72em;margin-left:1px}
+/* E. Keys */
+#votetap-admin .keys .pair{gap:1.05em;transform:translateY(-3px)}
+#votetap-admin .keys .ts-button{
+  --ts-fill:#37ebbc;--ts-label:#04352f;--ts-side:#068269;
+  color:var(--ts-label);font-size:1.04em;height:3.2em;min-width:6.4em;min-height:48px;
+  padding:0 .98em;border-radius:1.05em;--shape:1.78em;
+}
+#votetap-admin .keys .ts-button.down{--ts-fill:#ff795f;--ts-label:#45130d;--ts-side:#c23922}
+#votetap-admin .keys .ts-button:before,#votetap-admin .keys .ts-button:after,#votetap-admin .keys .keycap:before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit
+}
+#votetap-admin .keys .ts-button:after{background:var(--ts-side);z-index:-2;transform:translateY(5px);box-shadow:0 4px 2px -1px var(--shadow),0 9px 10px -4px var(--shadow)}
+#votetap-admin .keys .ts-button:before{z-index:-1;background:linear-gradient(to bottom,rgba(255,255,255,.25),transparent 64%),var(--ts-fill);box-shadow:inset 0 2px 1px #ffffff94,inset 0 0 0 1px #01413429,inset 0 -2px 1px #00261e09}
+#votetap-admin .keys .keycap{position:absolute;inset:0;border-radius:inherit;gap:.52em}
+#votetap-admin .keys .keycap:before{inset:3px;border:1px solid #fff5}
+#votetap-admin .keys .amount{font-weight:730;font-size:1.21em;letter-spacing:-.035em}
+#votetap-admin .keys .ts-button[aria-pressed=true]:before,#votetap-admin .keys .ts-button[aria-pressed=true] .keycap{transform:translateY(3px)}
+#votetap-admin .keys .ts-button[aria-pressed=true]:after{box-shadow:0 2px 3px var(--shadow)}
+#votetap-admin .keys .tick{top:-1px;right:-3px}
+/* F. Helpfulness */
+#votetap-admin .feedback{gap:.77em}
+#votetap-admin .question{font:565 1rem/1.32 'VT Outfit',sans-serif;letter-spacing:-.016em;text-align:center;min-height:1.32em}
+#votetap-admin .feedback .pair{gap:.68em}
+#votetap-admin .feedback .vote{--shape:1.26em;border-radius:2em;gap:.48em;min-height:44px;min-width:5.94em;box-shadow:inset 0 0 0 1.2px var(--outline);font-weight:520}
+#votetap-admin .feedback .thumb{stroke-width:2.1px}
+#votetap-admin .feedback .vote:not([aria-pressed=true]) .hand{color:var(--vote)}
+/* Mouse and keyboard feedback */
+@media(prefers-reduced-motion:no-preference){
+  #votetap-admin .split .pool{transition:clip-path .32s cubic-bezier(.24,.56,.25,1)}
+  #votetap-admin .split .hand,#votetap-admin .split .amount{transition:color .14s}
+  #votetap-admin .thumb,#votetap-admin .tick,#votetap-admin .vote,#votetap-admin .vote:before,#votetap-admin .keycap,#votetap-admin .util,#votetap-admin .view,#votetap-admin .ts-button:after{transition:color .16s,background-color .18s,box-shadow .16s,fill .14s,transform .23s cubic-bezier(.17,.77,.2,1.12),opacity .18s}
+  #votetap-admin .tick{transition-delay:30ms}
+  #votetap-admin .meter circle{transition:stroke-dashoffset .42s cubic-bezier(.2,.75,.15,1),stroke-dasharray .42s cubic-bezier(.2,.75,.15,1)}
+  @media(hover:hover) and (pointer:fine){
+    #votetap-admin .vote:hover .thumb{transform:translateY(var(--lift)) rotate(var(--turn))}
+    #votetap-admin .ts-button:not([aria-pressed=true]):hover:before,#votetap-admin .ts-button:not([aria-pressed=true]):hover .keycap{transform:translateY(-1px)}
+  }
+  #votetap-admin .vote:active{transform:scale(.955)}
+  #votetap-admin .keys .ts-button:active{transform:none}
+  #votetap-admin .keys .ts-button:active:before,#votetap-admin .keys .ts-button:active .keycap{transform:translateY(5px)!important;transition-duration:50ms}
+}
+@media(hover:hover) and (pointer:fine){
+  #votetap-admin .split .vote[aria-pressed=false]:hover .petal{background:#0b4b4a}
+  #votetap-admin .bare .vote:hover,#votetap-admin .ratio .vote[aria-pressed=false]:hover,#votetap-admin .feedback .vote[aria-pressed=false]:hover{background:var(--wash);color:var(--soft-ink)}
+  #votetap-admin .words .vote[aria-pressed=false]:hover{box-shadow:inset 0 0 0 1px var(--vote)}
+}
+@media(forced-colors:active){
+  #votetap-admin .vote,#votetap-admin .util,#votetap-admin .view{border:1px solid ButtonText!important}
+  #votetap-admin .vote[aria-pressed=true]{outline:3px solid Highlight;outline-offset:2px}
+  #votetap-admin .split .petal{display:none}
+  #votetap-admin .split .vote{pointer-events:auto}
+  #votetap-admin .meter .red{stroke:GrayText}#votetap-admin .meter .green{stroke:CanvasText}
+}
+@media(prefers-reduced-motion:reduce){#votetap-admin *{animation:none!important;transition:none!important}}
+
+#votetap-admin{--bar:32px;--head:82px;--rail:0px;--content:1340px;--gut:clamp(22px,2.7vw,46px);--nav:#1d2327;--bg:#f4f6f7;--color:#1b3133;--dark:#103c39;--hint:#5d7074;--mid:#cfdbda;--border:#dfe6e6;--brand:#00745f;--mintlight:#effaf6;--focus:#1867c2;--typeface:"VT Figtree","Segoe UI",sans-serif}
+#votetap-admin *{box-sizing:border-box}
+#votetap-admin [hidden]{display:none!important}
+#votetap-admin html{scroll-padding-top:calc(var(--head) + var(--bar) + 20px)}
+#votetap-admin{margin:0;font:470 15.5px/1.4 var(--typeface);color:var(--color);background:var(--bg);-webkit-font-smoothing:antialiased}
+#votetap-admin h1,#votetap-admin h2,#votetap-admin h3,#votetap-admin p,#votetap-admin fieldset,#votetap-admin legend{border:0;margin:0;padding:0;min-width:0}
+#votetap-admin button,#votetap-admin input,#votetap-admin select{font:inherit;color:inherit;accent-color:var(--brand);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-width:0}
+#votetap-admin button,#votetap-admin .vote{background:none;border:0;padding:0;position:relative;display:inline-flex;align-items:center;justify-content:center;user-select:none}
+#votetap-admin button{appearance:none}
+#votetap-admin input,#votetap-admin select{margin:0}
+#votetap-admin input[type=text]{cursor:text}
+#votetap-admin button:focus-visible,#votetap-admin input:focus-visible,#votetap-admin select:focus-visible,#votetap-admin .choice:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px;z-index:10}
+#votetap-admin button:disabled{cursor:default}
+#votetap-admin :where(button,select,input[type=text]){max-width:100%}
+#votetap-admin svg{display:block;pointer-events:none}
+#votetap-admin .ui{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#votetap-admin .sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+#votetap-admin .library{position:absolute}
+#votetap-admin .mast{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:var(--bar);z-index:20}
+#votetap-admin .inner,#votetap-admin .ts-layers{max-width:var(--content);margin-inline:auto;padding-inline:var(--gut)}
+#votetap-admin .inner{min-height:var(--head);display:flex;align-items:center;gap:clamp(24px,3.25vw,60px)}
+#votetap-admin .logo{display:block;flex:none;width:134px;height:auto;margin-left:-3px}
+#votetap-admin .tabs{display:flex;gap:clamp(20px,2.15vw,42px);align-self:stretch}
+#votetap-admin .tabs button{gap:8px;font-size:15.5px;font-weight:595;white-space:nowrap;color:var(--hint);letter-spacing:-.012em}
+#votetap-admin .tabs button[aria-selected=true]{color:var(--brand);font-weight:700}
+#votetap-admin .tabs button[aria-selected=true]:after{content:"";display:block;position:absolute;height:3px;bottom:-1px;left:0;right:0;background:var(--brand);border-radius:4px 4px 0 0}
+#votetap-admin .actions{display:flex;align-items:center;gap:16px;margin-left:auto}
+#votetap-admin #discard,#votetap-admin .textbtn{font-size:14px;font-weight:565;gap:7px;color:var(--hint);min-height:36px}
+#votetap-admin #save.ts-button{--ts-fill:#006e5c;--ts-label:#fff;position:relative;isolation:isolate;min-height:43px;gap:8px;padding:0 1.15em;background:var(--ts-fill);color:var(--ts-label);border-radius:9px;font-weight:650;font-size:15px;line-height:1.28;white-space:nowrap;box-shadow:0 1px 2px #0e3d3712}
+#votetap-admin #save:before{content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px var(--ts-fill);transition:box-shadow .16s}
+#votetap-admin #save:active{transform:translateY(1px)}
+#votetap-admin #save .ui{width:17px;height:17px}
+#votetap-admin .ts-layers{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:start;gap:20px clamp(22px,2.25vw,38px);padding-top:clamp(20px,3.5vh,40px);padding-bottom:18px}
+#votetap-admin .ts-layers>*{min-width:0}
+#votetap-admin .heading{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;margin-bottom:17px}
+#votetap-admin .ts-layers .title,#votetap-admin .heading h2{font-size:clamp(22px,1.78vw,26px);font-weight:680;letter-spacing:-.03em;line-height:1.17;color:#142d2f}
+#votetap-admin .heading h2{font-size:clamp(19px,1.5vw,23px);font-weight:645}
+#votetap-admin .textbtn .ui{width:16px;height:16px}
+#votetap-admin .surface{border-radius:16px;background:#fff;border:1px solid var(--border);box-shadow:0 3px 9px -6px #19332f21,0 1px 2px #10332b06}
+#votetap-admin .setup{--pad:clamp(19px,1.95vw,29px);padding:var(--pad);padding-bottom:calc(var(--pad) - 10px)}
+#votetap-admin legend{font-size:17px;font-weight:660;letter-spacing:-.018em;margin-bottom:15px}
+#votetap-admin #choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#votetap-admin .choice{display:grid;cursor:pointer;min-width:0;position:relative;grid-template-rows:auto 1fr;gap:4px;padding:11px 8px 9px;border-radius:11px;min-height:clamp(102px,12vh,118px);box-shadow:inset 0 0 0 1px #d5dfe0;background:white;isolation:isolate}
+#votetap-admin .choice:has(:checked){box-shadow:inset 0 0 0 2px #00866f;background:#effbf7}
+#votetap-admin .choice-name{padding-left:6px;padding-right:24px;display:flex;align-items:center;gap:9px;line-height:20px;font-weight:600;letter-spacing:-.008em;font-size:14.5px}
+#votetap-admin .choice-name b{font-weight:735;color:var(--brand)}
+#votetap-admin .choice input{appearance:none;width:17px;height:17px;border-radius:50%;position:absolute;top:13px;right:13px;box-shadow:inset 0 0 0 1.35px #becbcd;background:white}
+#votetap-admin .choice input:checked{background:var(--brand);box-shadow:none}
+#votetap-admin .choice input:checked:after{content:"";position:absolute;width:7px;height:3.5px;top:4.4px;left:4.35px;border:solid white;border-width:0 0 1.8px 1.8px;transform:rotate(-45deg)}
+#votetap-admin .choice input:focus-visible{outline:none}
+#votetap-admin .mini{container-type:inline-size;display:grid;place-items:center;pointer-events:none;min-width:0;text-align:center;padding-bottom:3px}
+#votetap-admin .mini .vt-widget{font-size:min(11px,6.35cqi);pointer-events:none}
+#votetap-admin .mini .vote{min-height:0;height:3.3em}
+#votetap-admin .mini .vote,#votetap-admin .mini .vote *{pointer-events:none!important}
+#votetap-admin .mini .vt-widget.words{font-size:min(11.5px,4.6cqi)}
+#votetap-admin .mini .words .vote{padding-inline:.64em;gap:.45em;height:3em}
+#votetap-admin .mini .words .amount{margin:0}
+#votetap-admin .mini .bare{font-size:min(12px,7.4cqi)}
+#votetap-admin .mini .ratio{font-size:min(10.7px,5.42cqi)}
+#votetap-admin .mini .keys .vote{height:3em}
+#votetap-admin .mini .keys .ts-button:after{transform:translateY(3px);box-shadow:0 3px 3px var(--shadow)}
+#votetap-admin .mini .keys .keycap:before{inset:1.3px}
+#votetap-admin .mini .keys .pair{transform:translateY(-1px)}
+#votetap-admin .mini .feedback{gap:.43em;font-size:min(11.5px,5.5cqi)}
+#votetap-admin .mini .question{font:580 1.03em/1.15 var(--typeface);min-height:0}
+#votetap-admin .mini .feedback .vote{height:2.45em;min-height:0}
+#votetap-admin .options{margin-top:21px;border-top:1px solid var(--border)}
+#votetap-admin .row{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;padding:10px 0;flex-wrap:wrap;font-size:15.5px}
+#votetap-admin .row+.row,#votetap-admin .row+#overrides,#votetap-admin #custom{border-top:1px solid #e9eded}
+#votetap-admin .row label,#votetap-admin #custom label{font-weight:600;cursor:pointer}
+#votetap-admin .segments,#votetap-admin .devices{padding:3px;background:#eef2f3;border-radius:9px;display:inline-flex;align-items:stretch;max-width:100%}
+#votetap-admin .segments button,#votetap-admin .devices button{min-height:32px;font-size:14px;padding:0 13px;gap:7px;font-weight:550;color:var(--hint);background:none;border-radius:6.5px;white-space:nowrap}
+#votetap-admin .segments button[aria-pressed=true],#votetap-admin .devices [aria-pressed=true]{color:var(--brand);font-weight:665;background:white;box-shadow:0 1px 4px #15363420,0 0 0 1px #17312808}
+#votetap-admin .segments .ui{width:16px;height:16px}
+#votetap-admin .sel{display:grid;align-items:center;min-width:0;position:relative}
+#votetap-admin .sel:after{content:"";border-bottom:1.8px solid;border-right:1.8px solid;position:absolute;right:16px;top:13px;width:7px;height:7px;transform:rotate(45deg);pointer-events:none}
+#votetap-admin select,#votetap-admin #fields input{font:505 14.5px/1.35 var(--typeface);background:#fff;border:1px solid var(--mid);border-radius:8px;min-height:39px;padding:6px 34px 6px 13px;appearance:none;max-width:100%;text-overflow:ellipsis}
+#votetap-admin select{min-width:178px}
+#votetap-admin input[role=switch]{flex:none;position:relative;appearance:none;width:43px;height:25px;border-radius:16px;background:#788689}
+#votetap-admin input[role=switch]:after{content:"";width:19px;height:19px;position:absolute;top:3px;left:3px;background:#fff;box-shadow:0 1px 3px #0002;border-radius:50%}
+#votetap-admin input[role=switch]:checked{background:#00846b}
+#votetap-admin input[role=switch]:checked:after{transform:translateX(18px)}
+#votetap-admin #fields{display:flex;gap:16px;flex-wrap:wrap;padding:17px 0 10px}
+#votetap-admin #fields label{flex:1 1 145px;display:grid;gap:8px}
+#votetap-admin #fields input{width:100%;min-width:0;padding-inline:10px}
+
+#votetap-admin #scopes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#votetap-admin #scopes button{min-height:79px;align-items:center;gap:10px;box-shadow:inset 0 0 0 1px var(--mid);border-radius:10px;font-weight:620;text-align:left;font-size:15px}
+#votetap-admin #scopes button[aria-pressed=true],#votetap-admin .option:has(:checked){background:var(--mintlight);box-shadow:inset 0 0 0 2px var(--brand);color:var(--brand)}
+#votetap-admin #scopes small{display:block;font-weight:460;color:var(--hint);font-size:.86em;margin-top:.15em}
+#votetap-admin .tip,#votetap-admin .help,#votetap-admin .meta,#votetap-admin .identity,#votetap-admin .foot{color:var(--hint);font-size:14px;line-height:1.5}
+#votetap-admin .tip{background:var(--bg);margin:13px 0 16px;padding:14px 17px;border-radius:9px}
+#votetap-admin #place select{min-width:208px}
+#votetap-admin .option{display:flex;align-items:flex-start;gap:13px;padding:17px;box-shadow:inset 0 0 0 1px var(--mid);border-radius:10px;cursor:pointer}
+#votetap-admin .option+.option{margin-top:12px}
+#votetap-admin .option strong{font-weight:660}
+#votetap-admin .option>span>span,#votetap-admin .row label small{font-weight:465;color:var(--hint);font-size:14.5px;display:block;margin-top:3px}
+#votetap-admin .option input{width:18px;height:18px;margin-top:2px;flex:none}
+#votetap-admin .tall{flex-wrap:nowrap;min-height:85px}
+#votetap-admin .preview{position:sticky;top:calc(var(--bar) + var(--head) + 24px)}
+#votetap-admin .views,#votetap-admin .identity,#votetap-admin .meta{display:flex;align-items:center;gap:10px}
+#votetap-admin .devices{background:#e5ebec}
+#votetap-admin .devices button,#votetap-admin .iconbtn{width:35px;height:32px;padding:0;color:#576d6f;border-radius:6px}
+#votetap-admin .views>.iconbtn{background:#fff;border:1px solid var(--border);width:38px;height:38px;border-radius:9px}
+#votetap-admin .views .ui{width:18px;height:18px}
+#votetap-admin .identity,#votetap-admin .meta{justify-content:space-between}
+#votetap-admin .identity{margin-block:0 15px}
+#votetap-admin .identity .segments{background:#e4eaeb}
+#votetap-admin #device{width:100%;margin:auto;container:screen / inline-size}
+#votetap-admin .example{background:var(--paper);border-color:var(--line);color:var(--ink);overflow:hidden}
+#votetap-admin .art img{width:100%;height:clamp(122px,35cqi,218px);object-fit:cover}
+#votetap-admin .post{display:flex;flex-direction:column;gap:15px;padding:clamp(21px,5.6cqi,34px) clamp(20px,6.1cqi,35px) clamp(25px,6.2cqi,35px)}
+#votetap-admin .post h3{font:665 clamp(22px,5.25cqi,30px)/1.16 var(--typeface);letter-spacing:-.032em;text-wrap:balance}
+#votetap-admin .byline{color:var(--secondary);font-size:14px;margin-top:7px;font-weight:495}
+#votetap-admin .byline span{margin-inline:4px}
+#votetap-admin .commentary .byline{display:flex;align-items:center;gap:5px;font-size:14.5px;color:var(--secondary);margin-top:17px;border-top:1px solid var(--line);padding-top:18px}
+#votetap-admin .commentary .byline:before{content:"J";font:640 16px/1 var(--typeface);background:#bce7da;color:#0f5143;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-right:6px}
+#votetap-admin .commentary #paragraph{margin-top:-7px}
+#votetap-admin .commentary #paragraph,#votetap-admin .commentary .ballot{padding-left:45px}
+#votetap-admin .commentary .ballot{border:0;margin-top:0;padding-top:0}
+#votetap-admin .commentary .ballot.first{padding-bottom:0}
+@container screen (width < 417px){#votetap-admin .commentary #paragraph,#votetap-admin .commentary .ballot{padding-left:0}}
+#votetap-admin #paragraph{order:1}
+#votetap-admin #paragraph p{font:445 clamp(15px,3.1cqi,17px)/1.61 var(--typeface);color:var(--type)}
+#votetap-admin .ballot{order:2;border-top:1px solid var(--line);padding-top:24px;margin-top:7px}
+#votetap-admin .ballot.first{order:0;margin-top:0;border:0;padding:8px 0 12px}
+#votetap-admin .sample{container-type:inline-size;display:flex;align-items:center;min-height:56px}
+#votetap-admin [data-align=center] .sample{justify-content:center}
+#votetap-admin [data-align=right] .sample{justify-content:flex-end}
+#votetap-admin #notice{font-size:14px;margin-top:12px;color:var(--secondary)}
+#votetap-admin #device .vote[disabled]{opacity:.57}
+#votetap-admin #device[data-size=small]{--size:13.5px}
+#votetap-admin #device[data-size=mid]{--size:16px}
+#votetap-admin #device[data-size=large]{--size:19px}
+#votetap-admin #device[data-motion=no] .vt-widget *,#votetap-admin #device[data-motion=no] .vt-widget *::after,#votetap-admin #device[data-motion=no] .vt-widget *::before{transition:none!important;animation:none!important}
+#votetap-admin #device[data-motion=no] .thumb{transform:none}
+#votetap-admin .sample .vt-widget{font-size:min(var(--size),6.55cqi);max-width:100%}
+#votetap-admin .sample .ratio{font-size:min(var(--size),5.4cqi)}
+#votetap-admin .sample .words .pair{flex-wrap:wrap}
+#votetap-admin .sample .words .vote{max-width:100%;white-space:normal;padding-inline:.83em}
+#votetap-admin .sample .word{overflow-wrap:anywhere}
+#votetap-admin .sample .words .amount{flex:none}
+#votetap-admin .sample .question{font:585 1em/1.25 var(--typeface);overflow-wrap:anywhere}
+#votetap-admin .no-count .amount,#votetap-admin .no-count .meter{display:none}
+#votetap-admin .no-count.split .vote{width:4.86em}
+#votetap-admin .no-count.bare .vote{min-width:45px}
+#votetap-admin .no-count.keys .ts-button{min-width:3.8em}
+#votetap-admin .no-count.ratio .pair{gap:.4em}
+#votetap-admin .no-count.ratio .vote{min-width:3em}
+#votetap-admin #device.phone{max-width:348px;border:6px solid #27373b;border-radius:28px;overflow:hidden;background:var(--paper);box-shadow:0 10px 24px -15px #112f354d}
+#votetap-admin .phone .example{border:0;border-radius:0}
+#votetap-admin .meta{min-height:37px;margin-top:10px;font-weight:570;flex-wrap:wrap;gap:6px}
+#votetap-admin .meta .textbtn{color:var(--brand)}
+#votetap-admin .help{display:flex;gap:8px;align-items:flex-start}
+#votetap-admin .help .ui{flex:none;width:17px;height:17px;margin-top:2px}
+#votetap-admin .foot{grid-column:1/-1;line-height:1.4;font-size:13px;color:#607174}
+#votetap-admin #show,#votetap-admin .back{display:none}
+#votetap-admin #toast{position:fixed;z-index:80;bottom:23px;left:calc(50% + var(--rail)/2);transform:translateX(-50%);display:flex;gap:9px;align-items:center;background:#093c35;color:white;font-size:15px;font-weight:550;max-width:min(90%,520px);width:max-content;padding:13px 20px;border-radius:12px;box-shadow:0 5px 21px #07342730}
+#votetap-admin #toast.error{background:#962b22}
+#votetap-admin #toast .ui{color:#5bf5ca}
+@media(prefers-reduced-motion:no-preference){
+ #votetap-admin input[role=switch]:after,#votetap-admin button,#votetap-admin .choice{transition:transform .18s,box-shadow .14s ease,background-color .18s,color .18s}
+ #votetap-admin #toast:not([hidden]){animation:vttoast .18s ease-out}
+ @keyframes vttoast{from{opacity:0;transform:translate(-50%,9px)}}
+}
+@media(hover:hover){
+ #votetap-admin .choice:hover,#votetap-admin .option:hover,#votetap-admin #scopes button:hover{box-shadow:inset 0 0 0 1.5px var(--brand)}
+ #votetap-admin .tabs button:hover,#votetap-admin .textbtn:hover,#votetap-admin #discard:hover,#votetap-admin .views button:hover,#votetap-admin .segments button:hover{color:var(--brand)}
+ #votetap-admin .textbtn:hover{text-decoration:underline}
+ #votetap-admin #save:hover:before{box-shadow:inset 0 0 0 2px var(--ts-fill),inset 0 0 0 3px #ffffffaf}
+}
+
+@media(max-width:1230px){
+ #votetap-admin{--gut:22px}
+ #votetap-admin .inner{gap:28px}
+ #votetap-admin .logo{width:116px}
+ #votetap-admin .tabs{gap:19px}
+ #votetap-admin .tabs button{gap:6px;font-size:15px}
+ #votetap-admin .ts-layers{gap:18px;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+ #votetap-admin .setup{--pad:18px}
+ #votetap-admin #choices{gap:9px}
+ #votetap-admin .choice-name{font-size:13.8px;gap:6px}
+ #votetap-admin .segments button{padding-inline:10px}
+ #votetap-admin .actions{gap:11px}
+ #votetap-admin #save.ts-button{font-size:14px;padding:0 12px}
+ #votetap-admin .heading .textbtn{font-size:13px}
+ #votetap-admin .heading{flex-wrap:wrap}
+ #votetap-admin .row{min-height:61px}
+ #votetap-admin #scopes button{gap:7px}
+ #votetap-admin #scopes .ui{display:none}
+}
+@media(min-width:783px) and (max-width:1110px){
+ #votetap-admin{--rail:0px}
+}
+@media(max-width:965px){
+ #votetap-admin{--head:72px;--gut:17px}
+ #votetap-admin .tabs button .ui{display:none}
+ #votetap-admin .tabs{gap:17px}
+ #votetap-admin .inner{gap:21px}
+ #votetap-admin .setup{--pad:15px}
+ #votetap-admin .choice-name{font-size:13px;padding-left:3px;gap:5px}
+ #votetap-admin .choice input{right:10px;top:14px;width:16px;height:16px}
+ #votetap-admin .choice{min-height:92px}
+ #votetap-admin .segments .ui{display:none}
+ #votetap-admin .ts-layers{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+ #votetap-admin .meta,#votetap-admin .help{font-size:13.5px}
+ #votetap-admin #scopes{gap:6px}
+}
+@media(max-width:880px){
+ #votetap-admin{--head:109px}
+ #votetap-admin .inner{display:grid;grid-template-columns:1fr auto;gap:0;padding-top:9px;grid-template-rows:47px 52px}
+ #votetap-admin .tabs{grid-column:1/-1;grid-row:2;gap:24px}
+ #votetap-admin .actions{grid-column:2;grid-row:1}
+ #votetap-admin .heading{margin-bottom:11px}
+}
+@media(max-width:782px){
+ #votetap-admin{--rail:0px;--bar:44px;--gut:18px}
+ #votetap-admin .inner,#votetap-admin .ts-layers{max-width:646px}
+ #votetap-admin .ts-layers{display:flex;flex-direction:column;padding-top:16px;gap:24px;padding-bottom:44px}
+ #votetap-admin .tools,#votetap-admin .preview{width:100%}
+ #votetap-admin .setup{--pad:20px}
+ #votetap-admin .preview{position:static}
+ #votetap-admin .mast{position:sticky}
+ #votetap-admin .choice{min-height:103px}
+ #votetap-admin .choice-name{font-size:14.6px}
+ #votetap-admin .heading .textbtn{font-size:13.5px}
+ #votetap-admin .tabs button .ui{display:block}
+ #votetap-admin .tabs{justify-content:space-between}
+ #votetap-admin .tabs button{font-size:15px}
+ #votetap-admin .tabs .ui{width:17px;height:17px}
+ #votetap-admin #save.ts-button{min-height:40px}
+ #votetap-admin .tools .heading{flex-wrap:nowrap}
+ #votetap-admin .defaults{font-size:0!important;margin-left:auto;gap:0;width:37px;flex:none;color:var(--brand)}
+ #votetap-admin .heading .defaults .ui{display:block;width:17px;height:17px}
+ #votetap-admin #show{display:inline-flex;gap:6px;border-radius:9px;background:#fff;color:var(--brand);border:1px solid var(--mid);padding:9px 11px;font-weight:625;font-size:14px;flex:none}
+ #votetap-admin #show .ui{width:17px;height:17px}
+ #votetap-admin .back{display:flex;color:var(--brand);margin-top:14px}
+ #votetap-admin .art img{height:min(185px,38cqi)}
+ #votetap-admin .devices button,#votetap-admin .iconbtn,#votetap-admin .views>.iconbtn{width:40px;height:38px}
+ #votetap-admin .segments button{min-height:37px}
+ #votetap-admin .row{min-height:66px}
+ #votetap-admin #toast{bottom:68px}
+}
+@media(max-width:500px){
+ #votetap-admin{--gut:13px}
+ #votetap-admin .inner{gap:0 4px}
+ #votetap-admin .logo{width:110px}
+ #votetap-admin .tabs{gap:8px}
+ #votetap-admin .tabs button{font-size:14.5px}
+ #votetap-admin .heading{gap:4px 8px}
+ #votetap-admin .setup{--pad:14px;border-radius:13px;padding-bottom:8px}
+ #votetap-admin .choice{padding:8px 4px;min-height:89px}
+ #votetap-admin .choice input{right:7px;top:10px;width:15px;height:15px}
+ #votetap-admin .choice input:checked:after{top:3px;left:3px}
+ #votetap-admin .choice-name{font-size:13px;gap:4px;padding-left:5px;padding-right:17px;line-height:17px}
+ #votetap-admin .mini .words .word{font-size:1.35em}
+ #votetap-admin .mini .words .amount{display:none}
+ #votetap-admin .mini .words .vote{padding:0 .45em}
+ #votetap-admin .mini .feedback{font-size:min(10px,6.85cqi)}
+ #votetap-admin .mini .keys{font-size:min(10px,6.7cqi)}
+ #votetap-admin .options{margin-top:15px}
+ #votetap-admin .segments button{font-size:13px;padding:0 9px}
+ #votetap-admin .row{font-size:14.5px;gap:8px 6px}
+ #votetap-admin select{font-size:16px}
+ #votetap-admin #scopes button{font-size:14px;min-height:68px}
+ #votetap-admin #place select{min-width:180px}
+ #votetap-admin .heading .textbtn{font-size:12.5px;gap:5px}
+ #votetap-admin .heading .title{font-size:20px}
+ #votetap-admin .actions{gap:10px}
+}
+@media(max-width:405px){
+ #votetap-admin .tabs button .ui,#votetap-admin #save .ui{display:none}
+ #votetap-admin .logo{width:98px}
+ #votetap-admin .heading .textbtn{font-size:12.5px}
+ #votetap-admin .tools .heading .textbtn .ui{display:block}
+ #votetap-admin .actions{gap:6px}
+ #votetap-admin .row{flex-wrap:wrap}
+ #votetap-admin #place .sel,#votetap-admin #place .segments,#votetap-admin #place .segments button{flex-grow:1}
+ #votetap-admin .segments button{padding-inline:8px}
+ #votetap-admin .choice-name{font-size:12px}
+ #votetap-admin .mini .words .word{font-size:1.28em}
+}
+@media(max-width:356px){
+ #votetap-admin .heading .title{font-size:18px}
+ #votetap-admin #show{padding-inline:8px}
+ #votetap-admin #show .ui{display:none}
+ #votetap-admin .tabs button{font-size:13.7px}
+ #votetap-admin .logo{width:88px}
+ #votetap-admin #save.ts-button{padding-inline:9px;font-size:13.6px}
+ #votetap-admin #discard{font-size:12px}
+ #votetap-admin #choices{grid-template-columns:minmax(0,1fr)}
+ #votetap-admin .choice-name{font-size:14px}
+ #votetap-admin .mini .words .word{font-size:1em}
+ #votetap-admin .mini .words .amount{display:grid}
+ #votetap-admin .row:has(.segments) .segments{width:100%}
+ #votetap-admin .segments button{flex:1}
+ #votetap-admin .preview h2{font-size:17px}
+ #votetap-admin .views{gap:4px}
+ #votetap-admin .views button{width:34px}
+}
+@media(prefers-reduced-motion:reduce){#votetap-admin *{transition:none!important;animation:none!important}}
+
+#votetap-admin{--rail:0px;--bar:var(--wp-admin--admin-bar--height,32px);margin:0 0 0 -20px;min-height:calc(100vh - 55px);color:var(--color)}
+#votetap-admin .tabs{margin:0;padding:0;border:none}
+#votetap-admin .art img{display:block}
+#votetap-admin input[type=checkbox]:before,#votetap-admin input[type=radio]:before{display:none!important}
+#votetap-admin input[type=radio],#votetap-admin input[type=checkbox]{border:0}
+#votetap-admin input[type=radio]:checked:before{display:none}
+#votetap-admin .option input[type=radio]{appearance:auto}
+#votetap-admin select{background-image:none}
+#votetap-admin .choice-name,#votetap-admin .row label,#votetap-admin .option,#votetap-admin .option strong,#votetap-admin .tabs button,#votetap-admin label,#votetap-admin legend{color:inherit}
+#votetap-admin label{vertical-align:initial}
+#votetap-admin .post{margin:0}
+#votetap-admin .preview,#votetap-admin .post,#votetap-admin .vt-widget,#votetap-admin .sample,#votetap-admin .tabs,#votetap-admin .row,#votetap-admin .meta,#votetap-admin .title,#votetap-admin .actions{float:none}
+#votetap-admin .vt-widget{width:auto;margin:0;padding:0;box-shadow:none;border:none;background:none;max-width:100%}
+#votetap-admin #toast{left:50%}
+#votetap-admin .setup .sel::after{pointer-events:none}
+#votetap-admin .setup label{font-size:inherit}
+#votetap-admin .row label{font-size:inherit}
+#votetap-admin .heading{padding:0}
+#votetap-admin h1,#votetap-admin h2,#votetap-admin h3,#votetap-admin p{font-family:var(--typeface);font-weight:inherit;line-height:inherit;color:inherit;margin:0;padding:0}
+#votetap-admin .heading .title{font-weight:680;line-height:1.17;color:#142d2f}
+#votetap-admin #save:disabled{opacity:.65;cursor:progress}
+@media(max-width:782px){#votetap-admin{margin-left:-10px}}
+@media(max-width:600px){#votetap-admin{--bar:0px}}
+
+#votetap-admin .sample .vt-widget,
+#votetap-admin .sample .vt-widget .pair,
+#votetap-admin .sample .vt-widget .vote {
+  overflow: visible;
+}
+#votetap-admin .sample .vt-widget:is(.split,.words,.keys,.feedback) {
+  box-sizing: border-box;
+  padding: 10px 7px 7px 0;
+}
+
+#votetap-admin .vt-preview-column {align-self:stretch}
+#votetap-admin .identity .segments {--hint:#465e62}
+#votetap-admin .ts-layers {padding-top:20px}
+#votetap-admin .vt-support {
+  grid-column: 1 / -1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 24px);
+  padding: 16px clamp(18px, 1.85vw, 28px);
+  color: #364d4b;
+  background: #fff9ee;
+  border: 1px solid #ebdfc9;
+  border-radius: 16px;
+}
+#votetap-admin .vt-mug {display:block; width:clamp(56px, 5.5vw, 82px); height:auto}
+#votetap-admin .vt-support h2 {font-size:19px; line-height:1.24; font-weight:720; letter-spacing:-.02em; color:var(--dark); margin-bottom:4px}
+#votetap-admin .vt-support p {font-size:14.5px; line-height:1.44; display:inline}
+#votetap-admin .vt-support .vt-signature {font-size:14px; font-weight:670; color:var(--dark); white-space:nowrap}
+#votetap-admin .vt-support-action {display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center}
+#votetap-admin .vt-support .votetap-coffee-link {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:12px 20px; border-radius:10px; background:var(--dark);
+  color:white; text-decoration:none; font-weight:680; font-size:16px; line-height:1.35;
+}
+#votetap-admin .vt-support .votetap-coffee-link:hover {background:#006956}
+#votetap-admin .vt-support .votetap-coffee-link:focus-visible {outline:3px solid var(--focus); outline-offset:3px; box-shadow:none}
+#votetap-admin .vt-support .dashicons-coffee::before {color:#ffdd9d}
+#votetap-admin .vt-support-action > span {font-size:13px; line-height:1.4; color:#526762}
+#votetap-admin .vt-data {grid-column:1 / -1; width:100%; padding:20px clamp(18px,1.95vw,29px);margin-bottom:16px}
+#votetap-admin .vt-data h2 {font-size:20px; font-weight:680; letter-spacing:-.02em; line-height:1.3; color:var(--dark)}
+#votetap-admin .vt-data .row {min-height:0; flex-wrap:nowrap; padding:12px 0 5px}
+#votetap-admin .vt-data .row label {line-height:1.32}
+#votetap-admin .vt-data p {font-size:14.5px; color:#486265; line-height:1.48; max-width:100ch}
+#votetap-admin .vt-data #vt-delete {color:#9e321e; font-weight:600}
+#votetap-admin .vt-data #deleteOnUninstall:checked {background:#ad3825}
+#votetap-admin .vt-data .vt-deactivate {margin-top:3px}
+@media(max-width:965px) {
+  #votetap-admin .vt-support {grid-template-columns:56px minmax(0,1fr); row-gap:12px}
+  #votetap-admin .vt-support-action {grid-column:2; flex-direction:row; gap:14px; text-align:start}
+  #votetap-admin .vt-note-body {min-width:0}
+  #votetap-admin .ts-layers {padding-top:16px; gap:18px}
+}
+@media(max-width:600px) {
+  #votetap-admin .vt-support {grid-template-columns:40px minmax(0,1fr); gap:6px 10px; padding:12px 15px 14px}
+  #votetap-admin .vt-mug {width:40px}
+  #votetap-admin .vt-note-body {display:contents}
+  #votetap-admin .vt-support h2 {font-size:18px; margin:0}
+  #votetap-admin .vt-support p {grid-column:1 / -1; margin:0; display:block; font-size:14px}
+  #votetap-admin .vt-support-action {grid-column:1 / -1; gap:11px; margin-top:5px}
+  #votetap-admin .vt-support .votetap-coffee-link {padding:11px 14px; flex:none; font-size:15px}
+  #votetap-admin .vt-data {padding:16px}
+  #votetap-admin .vt-data p {font-size:14px}
+}
+@media(max-width:380px) {
+  #votetap-admin .vt-support-action {flex-direction:column;gap:6px}
+  #votetap-admin .vt-support .votetap-coffee-link {width:100%}
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 104 104" fill="none">
+  <ellipse cx="51" cy="87" rx="43" ry="6" fill="#ead7b9"/>
+  <path d="M7 78h86c0 6-8 10-16 10H23C15 88 7 84 7 78Z" fill="#06443f"/>
+  <ellipse cx="50" cy="78" rx="43" ry="5.5" fill="#17ae92"/>
+  <path d="M75 39c26-8 25 26-5 25" stroke="#006352" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M15 32h63c0 26-7 40-22 47H37C22 72 15 58 15 32Z" fill="#007460"/>
+  <path d="M76 33c-2 23-11 42-43 43q4 4 11 4h6c17 0 28-20 28-47" fill="#005349"/>
+  <ellipse cx="46.5" cy="32" rx="31.5" ry="8.7" fill="#67dec1"/>
+  <ellipse cx="46.5" cy="32" rx="28" ry="6" fill="#532b1e"/>
+  <path d="M22 34c4-5 28-6 43-3" stroke="#b56b45" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M34 17l-4-6m16 4 2-10m10 13 6-5" stroke="#ff5c30" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M22 45q.6 6 3 10" stroke="#16b19a" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(24 40) scale(.04)">
+    <path fill="#fbf8e9" d="M420 350C479 326 516 278 549 201C563 167 584 150.5 614 150.5C661 150.5 674 191 635 286C667 280 708 272 730 271.5C779 269.5 783 334 733 342.5C780 344 780 411 728 414C766 429 756 477 707 487C686 493 666 494.5 627 494.5C483 494.5 427.5 539 433.5 631Q433 634.5 417.5 634.5C360.5 634.5 321 574 329.5 495C337 426 355 376.5 420 350Z"/>
+  </g>
+</svg>
